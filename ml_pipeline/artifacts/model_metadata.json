@@ -1,0 +1,403 @@
+{
+  "model_version": "1.0.0",
+  "trained_at": "2026-11-29",
+  "target": "TotalGHGEmissions (metric tons CO2e/yr), modelled as log1p via TransformedTargetRegressor",
+  "ghgi_definition": "estimated_ghgi = predicted_total_ghg_mtco2e * 1000 / property_gfa_building (kgCO2e/SF/yr)",
+  "schema_mapping": {
+    "PrimaryPropertyType (older exports)": "EPAPropertyType (live CSV)",
+    "PropertyGFABuilding(s) (older exports)": "PropertyGFABuildings (live CSV)"
+  },
+  "feature_contract": {
+    "required": [
+      "primary_property_type",
+      "property_gfa_building",
+      "year_built",
+      "has_natural_gas",
+      "has_steam",
+      "has_electricity"
+    ],
+    "optional": [
+      "building_type",
+      "number_of_buildings",
+      "number_of_floors",
+      "property_gfa_total",
+      "property_gfa_parking",
+      "neighborhood"
+    ],
+    "engineered_kept": [],
+    "model_features": [
+      "primary_property_type",
+      "property_gfa_building",
+      "year_built",
+      "has_natural_gas",
+      "has_steam",
+      "has_electricity",
+      "building_type",
+      "number_of_buildings",
+      "number_of_floors",
+      "property_gfa_total",
+      "property_gfa_parking",
+      "neighborhood"
+    ],
+    "forbidden_leakage_columns": [
+      "SiteEnergyUse(kBtu)",
+      "SiteEnergyUseWN(kBtu)",
+      "Electricity(kBtu)",
+      "Electricity(kWh)",
+      "NaturalGas(kBtu)",
+      "NaturalGas(therms)",
+      "SteamUse(kBtu)",
+      "SiteEUI(kBtu/sf)",
+      "SiteEUIWN(kBtu/sf)",
+      "SourceEUI(kBtu/sf)",
+      "SourceEUIWN(kBtu/sf)",
+      "GHGEmissionsIntensity",
+      "ENERGYSTARScore",
+      "TotalGHGEmissions"
+    ],
+    "legal_categories": {
+      "primary_property_type": [
+        "Distribution Center",
+        "Hotel",
+        "K-12 School",
+        "Laboratory",
+        "Medical Office",
+        "Mixed Use Property",
+        "Multifamily Housing",
+        "Multifamily LR (1-4)",
+        "Multifamily MR (5-9)",
+        "Non-Refrigerated Warehouse",
+        "Office",
+        "Other",
+        "Retail Store",
+        "Self-Storage Facility",
+        "Senior Living Community",
+        "Supermarket/Grocery Store",
+        "Worship Facility"
+      ],
+      "building_type": [
+        "Hospital",
+        "Multifamily HR (10+)",
+        "Multifamily LR (1-4)",
+        "Multifamily MR (5-9)",
+        "NonResidential",
+        "School",
+        "University"
+      ],
+      "neighborhood": [
+        "BALLARD",
+        "CENTRAL",
+        "DELRIDGE NEIGHBORHOODS",
+        "DOWNTOWN",
+        "EAST",
+        "GREATER DUWAMISH",
+        "LAKE UNION",
+        "MAGNOLIA / QUEEN ANNE",
+        "NORTH",
+        "NORTHEAST",
+        "NORTHWEST",
+        "SOUTHEAST",
+        "SOUTHWEST"
+      ]
+    },
+    "monotone_constraints": {
+      "primary_property_type": 0,
+      "property_gfa_building": 1,
+      "year_built": 0,
+      "has_natural_gas": 0,
+      "has_steam": 0,
+      "has_electricity": 0,
+      "building_type": 0,
+      "number_of_buildings": 0,
+      "number_of_floors": 0,
+      "property_gfa_total": 0,
+      "property_gfa_parking": 0,
+      "neighborhood": 0
+    }
+  },
+  "data": {
+    "raw_rows": 38309,
+    "clean_unique_buildings": 3654,
+    "train_rows": 2923,
+    "test_rows": 731,
+    "dedup": "latest valid DataYear per OSEBuildingID",
+    "data_years": [
+      2016,
+      2017,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "baseline_check": {
+    "model": "default LightGBM, raw whitelist features",
+    "holdout_r2_original": 0.5292465134675051,
+    "holdout_r2_log": 0.8056462386605272,
+    "criterion": "R2 on log1p target >= 0.65",
+    "pass": true
+  },
+  "ablation_cv": [
+    {
+      "config": "LGBM raw only",
+      "RMSLE_mean": 0.6378,
+      "RMSLE_std": 0.0236,
+      "R2_mean": 0.5051,
+      "R2_std": 0.1923,
+      "R2_log_mean": 0.7982
+    },
+    {
+      "config": "LGBM raw + all engineered",
+      "RMSLE_mean": 0.6443,
+      "RMSLE_std": 0.0267,
+      "R2_mean": 0.5409,
+      "R2_std": 0.2063,
+      "R2_log_mean": 0.794
+    },
+    {
+      "config": "Ridge raw only",
+      "RMSLE_mean": 0.6529,
+      "RMSLE_std": 0.0253,
+      "R2_mean": 0.5665,
+      "R2_std": 0.115,
+      "R2_log_mean": 0.7885
+    },
+    {
+      "config": "Ridge raw + all engineered",
+      "RMSLE_mean": 0.6461,
+      "RMSLE_std": 0.0275,
+      "R2_mean": 0.5914,
+      "R2_std": 0.1257,
+      "R2_log_mean": 0.7929
+    }
+  ],
+  "model_comparison_cv": [
+    {
+      "model": "LightGBM",
+      "RMSE": "170.4063 ± 124.6576",
+      "MAE": "43.7064 ± 6.6564",
+      "R2": "0.5051 ± 0.1923",
+      "R2_log": "0.7982 ± 0.0133",
+      "RMSLE": "0.6378 ± 0.0236",
+      "train_val_gap_RMSLE": 0.23668507174271292,
+      "fit_s_per_fold": 0.13,
+      "single_pred_ms": 11.23
+    },
+    {
+      "model": "MLP",
+      "RMSE": "156.7234 ± 96.8945",
+      "MAE": "42.7571 ± 5.6187",
+      "R2": "0.5635 ± 0.0798",
+      "R2_log": "0.7981 ± 0.0131",
+      "RMSLE": "0.6379 ± 0.0241",
+      "train_val_gap_RMSLE": 0.04957410838507457,
+      "fit_s_per_fold": 0.6,
+      "single_pred_ms": 21.34
+    },
+    {
+      "model": "XGBoost",
+      "RMSE": "174.2784 ± 117.8873",
+      "MAE": "43.8385 ± 6.1240",
+      "R2": "0.4685 ± 0.1635",
+      "R2_log": "0.7912 ± 0.0127",
+      "RMSLE": "0.6487 ± 0.0226",
+      "train_val_gap_RMSLE": 0.41526774707068864,
+      "fit_s_per_fold": 0.41,
+      "single_pred_ms": 11.74
+    },
+    {
+      "model": "Ridge",
+      "RMSE": "149.1511 ± 75.0173",
+      "MAE": "44.5953 ± 6.7366",
+      "R2": "0.5665 ± 0.1150",
+      "R2_log": "0.7885 ± 0.0147",
+      "RMSLE": "0.6529 ± 0.0253",
+      "train_val_gap_RMSLE": 0.009740355121300514,
+      "fit_s_per_fold": 0.1,
+      "single_pred_ms": 20.78
+    },
+    {
+      "model": "RandomForest",
+      "RMSE": "178.3007 ± 121.5466",
+      "MAE": "44.6589 ± 5.6984",
+      "R2": "0.4516 ± 0.1631",
+      "R2_log": "0.7873 ± 0.0093",
+      "RMSLE": "0.6549 ± 0.0168",
+      "train_val_gap_RMSLE": 0.323285887055783,
+      "fit_s_per_fold": 0.78,
+      "single_pred_ms": 64.79
+    }
+  ],
+  "significance_test": {
+    "top1": "LightGBM",
+    "top2": "MLP",
+    "paired_t_p": 0.985855809834128,
+    "wilcoxon_p": 1.0,
+    "chosen_family": "LightGBM",
+    "reason": "difference not significant (t p=0.9859, Wilcoxon p=1.0000); parsimony -> choose simpler/faster LightGBM (single-row latency 11.2 ms)"
+  },
+  "deployed_family": "LightGBM",
+  "tuning": {
+    "used_tuned_params": true,
+    "best_params": {
+      "colsample_bytree": 0.8676080596203861,
+      "learning_rate": 0.018707185375231573,
+      "min_child_samples": 35,
+      "n_estimators": 412,
+      "num_leaves": 22,
+      "reg_lambda": 1.857328833311487,
+      "subsample": 0.822080324639785,
+      "subsample_freq": 1
+    },
+    "final_params": {
+      "colsample_bytree": 0.8676080596203861,
+      "learning_rate": 0.018707185375231573,
+      "min_child_samples": 35,
+      "n_estimators": 412,
+      "num_leaves": 22,
+      "reg_lambda": 1.857328833311487,
+      "subsample": 0.822080324639785,
+      "subsample_freq": 1
+    },
+    "cv_gain_rmsle": 0.009228794147288211,
+    "gain_se": 0.0037463850370592407,
+    "gap_default": 0.22542293810007868,
+    "gap_tuned": 0.12669758811170062
+  },
+  "cv_metrics_final": {
+    "RMSE": {
+      "mean": 170.1487892529688,
+      "std": 115.15233454416372
+    },
+    "MAE": {
+      "mean": 43.70627517661777,
+      "std": 6.793754347561754
+    },
+    "R2": {
+      "mean": 0.49774140474315676,
+      "std": 0.14773793603601162
+    },
+    "R2_log": {
+      "mean": 0.8038880350318205,
+      "std": 0.01395728166755072
+    },
+    "RMSLE": {
+      "mean": 0.6286994889817266,
+      "std": 0.025006623696909938
+    }
+  },
+  "test_metrics": {
+    "RMSE": 140.5899483912329,
+    "MAE": 52.12952648701945,
+    "R2": 0.5701512360110825,
+    "R2_log": 0.7789103244602102,
+    "RMSLE": 0.6823283863558037
+  },
+  "uncertainty": {
+    "source": "5-fold out-of-fold validation residuals on Train",
+    "abs_relative_error_quantiles": {
+      "p50": 0.32312955717784436,
+      "p68": 0.5112486208929612,
+      "p80": 0.7192546243949246,
+      "p90": 1.3389067594675883
+    },
+    "signed_relative_error_quantiles": {
+      "p10": -0.5364111796044545,
+      "p25": -0.30098672562685835,
+      "p50": -0.018683581050666927,
+      "p75": 0.3735933648850243,
+      "p90": 1.3389067594675883
+    },
+    "global_band_pct": 51.1,
+    "per_type_band_pct": {
+      "Hotel": 59.9,
+      "K-12 School": 42.1,
+      "Mixed Use Property": 73.3,
+      "Multifamily Housing": 36.9,
+      "Multifamily LR (1-4)": 66.4,
+      "Multifamily MR (5-9)": 59.7,
+      "Non-Refrigerated Warehouse": 73.4,
+      "Office": 61.4,
+      "Other": 73.5,
+      "Retail Store": 66.6,
+      "Self-Storage Facility": 125.7,
+      "Senior Living Community": 50.9,
+      "Worship Facility": 53.1
+    },
+    "borderline_band_pct": 15.0
+  },
+  "ood": {
+    "numeric_bounds_p01_p99": {
+      "property_gfa_building": {
+        "p01": 20128.88,
+        "p99": 658249.7200000106
+      },
+      "year_built": {
+        "p01": 1900.0,
+        "p99": 2023.0
+      },
+      "number_of_floors": {
+        "p01": 1.0,
+        "p99": 38.82999999999993
+      },
+      "number_of_buildings": {
+        "p01": 1.0,
+        "p99": 2.0
+      },
+      "property_gfa_total": {
+        "p01": 20365.22,
+        "p99": 793888.8800000006
+      },
+      "property_gfa_parking": {
+        "p01": 0.0,
+        "p99": 197564.84000000008
+      }
+    },
+    "iforest_features": [
+      "log_gfa_building",
+      "year_built"
+    ]
+  },
+  "monotonicity_check": {
+    "profiles": {
+      "old_gas_office": true,
+      "mid_hotel": true,
+      "all_electric_multifamily": true,
+      "api_default_sample": true
+    },
+    "random_test_violations": 0
+  },
+  "clustering": {
+    "k": 3,
+    "ari_mean": 0.997897683767951,
+    "ari_min": 0.9961659792617081,
+    "seeds": [
+      0,
+      1,
+      7,
+      42,
+      123,
+      2024
+    ],
+    "personas": {
+      "0": "old, small-to-mid, fossil-heavy, high intensity (mostly Multifamily Housing)",
+      "1": "newer, large, mixed fuel, medium intensity (mostly Multifamily Housing)",
+      "2": "middle-aged, small-to-mid, near all-electric, low intensity (mostly Multifamily Housing)"
+    }
+  },
+  "error_analysis_weakest_types": [
+    "Other",
+    "Self-Storage Facility",
+    "Multifamily LR (1-4)"
+  ],
+  "reference_year": 2025,
+  "library_versions": {
+    "sklearn": "1.6.1",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.2.0",
+    "pandas": "3.0.2",
+    "numpy": "2.4.4"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "fetched_at": "2026-11-29T15:05:37",
+  "assets": {
+    "Building_Energy_Benchmarking_Data__2015-Present.csv": {
+      "url": "https://cos-data.seattle.gov/api/v3/views/teqw-tu6e/export.csv?accessType=DOWNLOAD",
+      "bytes": 17094143,
+      "sha256": "da08189dae34e24cd4c1fb1ae4373ca9956fb4e979a9b5d1bd2f545047a732dc",
+      "rows": 38309,
+      "columns": 46,
+      "data_years": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "unique_buildings": 3871
+    },
+    "BEPS-Policy-Guide.pdf": {
+      "url": "https://www.seattle.gov/documents/Departments/OSE/Building%20Energy/BEPS-Policy-Guide.pdf",
+      "bytes": 3995608,
+      "sha256": "66e6c304657f5b8cc069b3826bd67fa90adb872a906a5771bb4e5e1fc01c2bb6",
+      "pages": 4,
+      "text_chars": 8918
+    },
+    "BEPS-GHGI-Targets.pdf": {
+      "url": "https://www.seattle.gov/documents/Departments/OSE/Building%20Energy/BEPS-GHGI-Targets.pdf",
+      "bytes": 273129,
+      "sha256": "7325cb53f700db58c8887a48f30d518a3337642eaa31336fb6387740fd36623f",
+      "pages": 2,
+      "text_chars": 6026
+    },
+    "EPA_BUM.pdf": {
+      "url": "https://legacy.wbdg.org/FFC/EPA/ENERGYSTAR/EPA_BUM.pdf",
+      "bytes": 4338891,
+      "sha256": "843eddec529feb1c27635d2a0224a437369c02ce3e799bbdde8dc4148f3c2ec1",
+      "pages": 265,
+      "text_chars": 730660
+    }
+  }
+}

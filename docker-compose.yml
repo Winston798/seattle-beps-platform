@@ -1,0 +1,52 @@
+name: seattle-beps-platform
+
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo_data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  chromadb:
+    image: chromadb/chroma:1.5.9
+    restart: unless-stopped
+    environment:
+      ANONYMIZED_TELEMETRY: "FALSE"
+    volumes: [chroma_data:/data]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8000 && printf \"GET /api/v2/heartbeat HTTP/1.0\r\n\r\n\" >&3 && grep -q nanosecond <&3'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    image: winstonlll/beps-api:latest
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false      # without a key the API still serves /predict and /health (degraded agent)
+    environment:
+      MONGO_URI: mongodb://mongodb:27017
+      CHROMA_HOST: chromadb
+      CHROMA_PORT: "8000"
+      API_SELF_URL: http://127.0.0.1:8000
+      AUTO_INGEST: "true"
+    depends_on:
+      mongodb: { condition: service_healthy }
+      chromadb: { condition: service_healthy }
+    ports: ["8000:8000"]
+
+  web:
+    image: winstonlll/beps-web:latest
+    restart: unless-stopped
+    depends_on:
+      api: { condition: service_healthy }
+    ports: ["8080:80"]
+
+volumes:
+  mongo_data:
+  chroma_data:

@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: #f1ece2; color: #141310; -webkit-font-smoothing: antialiased; }
+  body {
+    @apply font-sans text-[15px] leading-relaxed;
+    /* paper grain */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .05 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection { background: #e5481f; color: #f1ece2; }
+  :focus-visible { outline: 2px solid #e5481f; outline-offset: 2px; }
+}
+
+@layer components {
+  .label { @apply font-mono text-[10.5px] uppercase tracking-label text-ink-faint; }
+  .display { font-family: "Fraunces Variable", Georgia, serif; font-variation-settings: "SOFT" 30, "WONK" 0; }
+  .display-wonk { font-family: "Fraunces Variable", Georgia, serif; font-variation-settings: "SOFT" 100, "WONK" 1; }
+  .hairline { @apply border-ink/15; }
+  .tick { @apply font-mono text-[10px] fill-ink-faint; }
+
+  /* underline-only form fields, like a filled-in paper form */
+  .field {
+    @apply w-full border-0 border-b border-ink/30 bg-transparent px-0 py-1.5 font-mono text-[13px] text-ink
+      placeholder:text-ink-faint/70 focus:border-ember focus:outline-none focus:ring-0;
+  }
+  select.field { @apply cursor-pointer appearance-none bg-no-repeat pr-5;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23141310'/%3E%3C/svg%3E");
+    background-position: right 2px center; }
+
+  .btn-ink {
+    @apply inline-flex items-center gap-2 bg-ink px-5 py-2.5 font-mono text-[11px] uppercase tracking-label text-paper
+      transition-colors hover:bg-ember disabled:cursor-wait disabled:bg-ink-faint;
+  }
+  .btn-line {
+    @apply inline-flex items-center gap-1.5 border border-ink/40 px-3 py-1.5 font-mono text-[10.5px] uppercase tracking-label
+      text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper;
+  }
+
+  /* long-form answer text */
+  .article { @apply text-[15px] leading-[1.7] text-ink; }
+  .article p { @apply my-3; }
+  .article h1, .article h2, .article h3 { @apply display mb-2 mt-6 text-[1.35rem] leading-tight text-ink; }
+  .article h3 { @apply text-lg; }
+  .article strong { @apply font-semibold; }
+  .article ul { @apply my-3 list-none pl-0; }
+  .article ul > li { @apply relative my-1.5 pl-5; }
+  .article ul > li::before { content: ""; @apply absolute left-0 top-[0.72em] h-px w-3 bg-ember; }
+  .article ol { @apply my-3 list-decimal pl-5 marker:font-mono marker:text-[12px] marker:text-ember; }
+  .article ol > li { @apply my-1.5 pl-1; }
+  .article code { @apply bg-paper-deep px-1 font-mono text-[0.82em]; }
+  .article table { @apply my-4 w-full border-collapse font-mono text-[12px]; }
+  .article th { @apply border-b border-ink px-2 py-1.5 text-left font-medium uppercase tracking-wider text-ink-soft; }
+  .article td { @apply border-b border-ink/15 px-2 py-1.5 align-top; }
+  .article a { @apply text-sound underline decoration-ember underline-offset-2; }
+  .cite { @apply mx-0.5 inline-block -translate-y-1 font-mono text-[10px] font-medium text-ember; }
+
+  /* range slider */
+  .range { @apply h-6 w-full cursor-pointer appearance-none bg-transparent; }
+  .range::-webkit-slider-runnable-track { height: 1px; background: #141310; }
+  .range::-moz-range-track { height: 1px; background: #141310; }
+  .range::-webkit-slider-thumb { -webkit-appearance: none; height: 18px; width: 8px; margin-top: -9px; background: #e5481f; border: 0; }
+  .range::-moz-range-thumb { height: 18px; width: 8px; background: #e5481f; border: 0; border-radius: 0; }
+}
+
+@layer utilities {
+  .rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+  .grow-y { transform-origin: bottom; animation: grow-y 0.9s cubic-bezier(0.2, 0.7, 0.1, 1) both; }
+  .blink { animation: blink 1.1s steps(2, start) infinite; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes blink { to { visibility: hidden; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .grow-y { animation: none; }
+}

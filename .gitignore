@@ -1,0 +1,16 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# node
+node_modules/
+apps/web/dist/
+# local vector store / large raw data (re-fetch with data/scripts/fetch_assets.py)
+knowledge_base/.chroma/
+data/raw/*.csv

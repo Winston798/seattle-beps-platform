@@ -1,0 +1,23 @@
+# Inference stack - versions pinned to the training environment of model_pipeline.joblib
+numpy==2.4.4
+pandas==3.0.2
+scipy==1.17.1
+scikit-learn==1.6.1
+lightgbm==4.7.0
+joblib==1.6.0
+# API
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+pydantic-settings==2.16.3
+httpx==0.28.1
+pymongo==4.20.2
+# RAG / agent (hosted LLM + embedding API only - no local models)
+chromadb-client==1.5.9
+langgraph==1.2.24
+langchain-core==1.8.5
+langchain-text-splitters==1.2.0
+pymupdf==1.27.2.2
+# tests
+pytest==9.2.0
+mongomock==4.3.0

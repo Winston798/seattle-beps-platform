@@ -1,0 +1,1679 @@
+{
+  "generated_at": "2026-11-29T20:33:18",
+  "seed": 42,
+  "runtime_s": 414.1,
+  "config": {
+    "llm_model": "glm-5.3",
+    "judge_model": "glm-5.3",
+    "embedding_model": "embedding-3",
+    "embedding_dimensions": 1024,
+    "fetch_k": 20,
+    "mmr_lambda": 0.7,
+    "collection": "beps_knowledge"
+  },
+  "repeats": 3,
+  "summary_over_repeats": {
+    "source_hit_at_k": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "per_run": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "mrr_at_k": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "per_run": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "dense_only_hit_at_k": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "per_run": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "dense_only_mrr_at_k": {
+      "mean": 0.9286,
+      "min": 0.9286,
+      "max": 0.9286,
+      "per_run": [
+        0.9286,
+        0.9286,
+        0.9286
+      ]
+    },
+    "doc_coverage_at_k": {
+      "mean": 0.881,
+      "min": 0.881,
+      "max": 0.881,
+      "per_run": [
+        0.881,
+        0.881,
+        0.881
+      ]
+    },
+    "citation_integrity": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "per_run": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "abstention_accuracy": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "per_run": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "strict_refusal_rate_on_no_answer": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0,
+      "per_run": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "false_abstention_rate": {
+      "mean": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "per_run": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_fact_recall": {
+      "mean": 0.9524,
+      "min": 0.9286,
+      "max": 0.9643,
+      "per_run": [
+        0.9643,
+        0.9286,
+        0.9643
+      ]
+    },
+    "judge_faithfulness_mean": {
+      "mean": 5.0,
+      "min": 5.0,
+      "max": 5.0,
+      "per_run": [
+        5.0,
+        5.0,
+        5.0
+      ]
+    },
+    "judge_correctness_mean": {
+      "mean": 4.9667,
+      "min": 4.9,
+      "max": 5.0,
+      "per_run": [
+        5.0,
+        4.9,
+        5.0
+      ]
+    },
+    "citations_hallucinated_total": 0,
+    "citations_total": 43,
+    "note": "LLM query decomposition is not bit-reproducible on the hosted API even at low temperature; metrics are therefore reported as mean/min/max over repeats. Gold pages are fixed in EVAL_SET."
+  },
+  "summary": {
+    "k": 3,
+    "n_questions": 10,
+    "retrieval": "LLM query decomposition -> hybrid (dense embedding + BM25, RRF fusion) + MMR + neighbour-chunk expansion; baseline = dense-only top-k",
+    "source_hit_at_k": 1.0,
+    "mrr_at_k": 1.0,
+    "dense_only_hit_at_k": 1.0,
+    "dense_only_mrr_at_k": 0.9286,
+    "doc_coverage_at_k": 0.881,
+    "citation_integrity": 1.0,
+    "citations_total": 15,
+    "citations_hallucinated": 0,
+    "abstention_accuracy": 1.0,
+    "abstention_definition": "refusal, or explicit not-in-KB statement with no fabricated figure / citation",
+    "strict_refusal_rate_on_no_answer": 1.0,
+    "false_abstention_rate": 0.0,
+    "answerable_with_citation_rate": 1.0,
+    "key_fact_recall": 0.9643,
+    "judge_faithfulness_mean": 5.0,
+    "judge_correctness_mean": 5.0
+  },
+  "by_category": {
+    "abstain": {
+      "n": 3,
+      "hit_at_k": null,
+      "mrr_at_k": null,
+      "doc_coverage_at_k": null,
+      "key_fact_recall": null,
+      "abstention_correct": 1.0
+    },
+    "confusable": {
+      "n": 2,
+      "hit_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "doc_coverage_at_k": 0.75,
+      "key_fact_recall": 1.0,
+      "abstention_correct": 1.0
+    },
+    "multi_doc": {
+      "n": 2,
+      "hit_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "doc_coverage_at_k": 0.8333,
+      "key_fact_recall": 0.875,
+      "abstention_correct": 1.0
+    },
+    "regular_single_doc": {
+      "n": 3,
+      "hit_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "doc_coverage_at_k": 1.0,
+      "key_fact_recall": 1.0,
+      "abstention_correct": 1.0
+    }
+  },
+  "details": [
+    {
+      "id": "R1",
+      "category": "regular_single_doc",
+      "question": "Which buildings are covered by Seattle's BEPS, and are all-electric buildings exempt from meeting the GHGI targets?",
+      "should_abstain": false,
+      "search_queries": [
+        "Which building types and sizes are covered by Seattle's Building Emissions Performance Standard?",
+        "Are all-electric buildings exempt from meeting the GHGI emissions targets under Seattle BEPS?"
+      ],
+      "retrieved_top_k": [
+        {
+          "rank": 1,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 2,
+          "page_end": 2,
+          "score": 0.7859,
+          "chunk_type": "table_page",
+          "is_gold": true
+        },
+        {
+          "rank": 2,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 4,
+          "page_end": 4,
+          "score": 0.6957,
+          "chunk_type": "text",
+          "is_gold": false
+        },
+        {
+          "rank": 3,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 1,
+          "page_end": 1,
+          "score": 0.7776,
+          "chunk_type": "table_page",
+          "is_gold": true
+        }
+      ],
+      "hit_at_k": true,
+      "mrr_at_k": 1.0,
+      "dense_hit_at_k": true,
+      "dense_mrr_at_k": 1.0,
+      "doc_coverage_at_k": 1.0,
+      "answer": "**Buildings covered by Seattle's BEPS:**\n- BEPS covers existing nonresidential and multifamily buildings larger than 20,000 square feet (SF), excluding parking; these are the same buildings required to report annual Energy Benchmarking data to the City. [Source: BEPS-Policy-Guide.pdf, p.1]\n- Industrial and manufacturing buildings and single-family homes are exempt. [Source: BEPS-Policy-Guide.pdf, p.1]\n\n**All-electric buildings:**\n- Yes, all-electric buildings are exempt from meeting targets once Benchmarking Verification confirms the building uses no fossil fuels. [Source: BEPS-Policy-Guide.pdf, p.2]",
+      "abstained": false,
+      "partial": false,
+      "citations": [
+        {
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 2
+        }
+      ],
+      "hallucinated_citations": [],
+      "key_facts": {
+        "20,000": true,
+        "all-electric": true,
+        "exempt": true
+      },
+      "key_fact_recall": 1.0,
+      "abstention_correct": true,
+      "strict_refusal": false,
+      "judge": {
+        "faithfulness": 5,
+        "correctness": 5,
+        "rationale": "Both the coverage criteria (nonresidential and multifamily buildings >20,000 SF excluding parking, with industrial/manufacturing and single-family exempt) and the all-electric exemption contingent on Benchmarking Verification confirming no fossil fuel use are directly and fully supported by the context passages."
+      }
+    },
+    {
+      "id": "R2",
+      "category": "regular_single_doc",
+      "question": "According to the EPA ENERGY STAR Building Upgrade Manual, what are the five stages of the recommended staged approach to building upgrades, in order?",
+      "should_abstain": false,
+      "search_queries": [
+        "EPA ENERGY STAR Building Upgrade Manual five stages staged approach building upgrades order"
+      ],
+      "retrieved_top_k": [
+        {
+          "rank": 1,
+          "source": "EPA_BUM.pdf",
+          "page": 9,
+          "page_end": 9,
+          "score": 0.7866,
+          "chunk_type": "text",
+          "is_gold": true
+        },
+        {
+          "rank": 2,
+          "source": "EPA_BUM.pdf",
+          "page": 9,
+          "page_end": 10,
+          "score": 0.7558,
+          "chunk_type": "text",
+          "is_gold": true
+        },
+        {
+          "rank": 3,
+          "source": "EPA_BUM.pdf",
+          "page": 153,
+          "page_end": 154,
+          "score": 0.7345,
+          "chunk_type": "text",
+          "is_gold": false
+        }
+      ],
+      "hit_at_k": true,
+      "mrr_at_k": 1.0,
+      "dense_hit_at_k": true,
+      "dense_mrr_at_k": 1.0,
+      "doc_coverage_at_k": 1.0,
+      "answer": "# Five Stages of the EPA ENERGY STAR Staged Approach\n\nAccording to the manual, the five stages recommended by the EPA are (in order): [Source: EPA_BUM.pdf, p.9]\n\n1. **Retrocommissioning** – the first stage because it provides an understanding of how a facility is operating and how closely it comes to operating as intended; it helps identify improper equipment performance, equipment or systems needing replacement, and operational strategies for improving performance of building systems. [Source: EPA_BUM.pdf, p.9]\n2. **Lighting** – may include new light sources, fixtures, and controls; it comes early because lighting affects heating and cooling loads and power quality. [Source: EPA_BUM.pdf, p.9]\n3. **Supplemental Load Reductions** – supplemental load sources such as building occupants and electronic equipment are secondary contributors to energy consumption. [Source: EPA_BUM.pdf, p.9]\n4. **Air Distribution Systems Upgrade** – indicated in the staged approach figure. [Source: EPA_BUM.pdf, p.10]\n5. **Heating and Cooling Systems (HVAC) Upgrade** – the last stage; because earlier stages reduce loads and many existing HVAC systems are oversized, it may be possible to justify replacing a system with a properly sized one or retrofitting it for more efficient operation. [Source: EPA_BUM.pdf, p.10]\n\nEach stage includes changes that affect the upgrades performed in subsequent stages, so performing them sequentially sets up the overall process for the greatest energy and cost savings. [Source: EPA_BUM.pdf, p.9]",
+      "abstained": false,
+      "partial": false,
+      "citations": [
+        {
+          "source": "EPA_BUM.pdf",
+          "page": 9
+        },
+        {
+          "source": "EPA_BUM.pdf",
+          "page": 10
+        }
+      ],
+      "hallucinated_citations": [],
+      "key_facts": {
+        "retrocommissioning": true,
+        "lighting": true,
+        "supplemental load": true,
+        "air distribution": true,
+        "heating and cooling": true
+      },
+      "key_fact_recall": 1.0,
+      "abstention_correct": true,
+      "strict_refusal": false,
+      "judge": {
+        "faithfulness": 5,
+        "correctness": 5,
+        "rationale": "The answer lists all five stages in the correct order (Retrocommissioning, Lighting, Supplemental Load Reductions, Air Distribution Systems, Heating and Cooling), with every claim directly supported by the context, including the figure showing air distribution systems and the text confirming heating and cooling is the last stage after four prior stages."
+      }
+    },
+    {
+      "id": "R3",
+      "category": "regular_single_doc",
+      "question": "What are the 2031-2035 GHGI targets for a Hotel and for a K-12 School under Seattle BEPS?",
+      "should_abstain": false,
+      "search_queries": [
+        "Seattle BEPS GHGI targets for Hotel and K-12 School building types for 2031-2035 compliance interval"
+      ],
+      "retrieved_top_k": [
+        {
+          "rank": 1,
+          "source": "BEPS-GHGI-Targets.pdf",
+          "page": 1,
+          "page_end": 1,
+          "score": 0.7543,
+          "chunk_type": "table_page",
+          "is_gold": true
+        },
+        {
+          "rank": 2,
+          "source": "BEPS-GHGI-Targets.pdf",
+          "page": 2,
+          "page_end": 2,
+          "score": 0.7546,
+          "chunk_type": "table_page",
+          "is_gold": false
+        },
+        {
+          "rank": 3,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 4,
+          "page_end": 4,
+          "score": 0.7384,
+          "chunk_type": "text",
+          "is_gold": false
+        }
+      ],
+      "hit_at_k": true,
+      "mrr_at_k": 1.0,
+      "dense_hit_at_k": true,
+      "dense_mrr_at_k": 0.5,
+      "doc_coverage_at_k": 1.0,
+      "answer": "- **Hotel:** 2.06 kgCO2e/SF/yr [Source: BEPS-GHGI-Targets.pdf, p.1]\n- **K-12 School:** 0.95 kgCO2e/SF/yr [Source: BEPS-GHGI-Targets.pdf, p.1]",
+      "abstained": false,
+      "partial": false,
+      "citations": [
+        {
+          "source": "BEPS-GHGI-Targets.pdf",
+          "page": 1
+        }
+      ],
+      "hallucinated_citations": [],
+      "key_facts": {
+        "2.06": true,
+        "0.95": true
+      },
+      "key_fact_recall": 1.0,
+      "abstention_correct": true,
+      "strict_refusal": false,
+      "judge": {
+        "faithfulness": 5,
+        "correctness": 5,
+        "rationale": "Both values (Hotel 2.06 and K-12 School 0.95 kgCO2e/SF/yr for 2031–2035) exactly match the GHGIT table in the context."
+      }
+    },
+    {
+      "id": "M1",
+      "category": "multi_doc",
+      "question": "Combining the BEPS compliance cycle in the BEPS policy guide with the BEPS greenhouse gas emissions factors for natural gas and Seattle City Light electricity, explain why building electrification can sharply reduce a building's GHGI.",
+      "should_abstain": false,
+      "search_queries": [
+        "Seattle BEPS compliance cycle and GHG intensity targets schedule in the BEPS policy guide",
+        "BEPS greenhouse gas emissions factors for natural gas and Seattle City Light electricity",
+        "building electrification retrofits to reduce GHG intensity per ENERGY STAR Building Upgrade Manual"
+      ],
+      "retrieved_top_k": [
+        {
+          "rank": 1,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 4,
+          "page_end": 4,
+          "score": 0.7926,
+          "chunk_type": "text",
+          "is_gold": true
+        },
+        {
+          "rank": 2,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 1,
+          "page_end": 1,
+          "score": 0.8154,
+          "chunk_type": "table_page",
+          "is_gold": true
+        },
+        {
+          "rank": 3,
+          "source": "BEPS-GHGI-Targets.pdf",
+          "page": 2,
+          "page_end": 2,
+          "score": 0.8261,
+          "chunk_type": "table_page",
+          "is_gold": true
+        }
+      ],
+      "hit_at_k": true,
+      "mrr_at_k": 1.0,
+      "dense_hit_at_k": true,
+      "dense_mrr_at_k": 1.0,
+      "doc_coverage_at_k": 1.0,
+      "answer": "**How GHGI is calculated**\n\n- A building's GHGI equals the weather-normalized consumption of each energy source multiplied by that source's emissions factor, divided by the building's square footage. [Source: BEPS-GHGI-Targets.pdf, p.2]\n- In the policy guide's terms: multiply each energy source's annual usage by its emissions factor and divide by gross floor area, expressed as kgCO2e/SF/yr. [Source: BEPS-Policy-Guide.pdf, p.4]\n\n**The emissions factor gap between gas and electricity**\n\n- Puget Sound Energy natural gas has an emissions factor of .053 kgCO2e/kBtu, unchanged for both the baseline/2027–2030 interval and provisionally for 2031–2035. [Source: BEPS-GHGI-Targets.pdf, p.2]\n- Seattle City Light electricity has a factor of only .0058 kgCO2e/kBtu for baseline and 2027–2030 energy data, and a provisional factor of .0029 kgCO2e/kBtu for the 2031–2035 compliance interval. [Source: BEPS-GHGI-Targets.pdf, p.2]\n\n**Why electrification cuts GHGI sharply**\n\n- Because GHGI is simply energy use × emissions factor ÷ floor area, replacing a kBtu of gas (.053 kgCO2e/kBtu) with a kBtu of Seattle City Light electricity (.0058, dropping to .0029) yields roughly a 9-fold reduction today and roughly an 18-fold reduction in the 2031–2035 interval for the same delivered energy. [Source: BEPS-GHGI-Targets.pdf, p.2]\n- The grid electricity factor is expected to halve by the 2031–2035 interval (from .0058 to .0029), while the gas factor stays flat, so the GHGI benefit of electrification grows over time. [Source: BEPS-GHGI-Targets.pdf, p.2]\n\n**Why this matters for compliance**\n\n- BEPS emissions targets get stronger every five-year compliance interval, with most buildings required to reach net-zero between 2041 and 2050. [Source: BEPS-Policy-Guide.pdf, p.1]\n- Covered buildings must meet their GHGI Target, complete Benchmarking Verification, and submit a GHG Report by Oct. 1 of each interval year (e.g., 2031 for buildings ≥220,001 SF, escalating on later dates for smaller buildings). [Source: BEPS-Policy-Guide.pdf, p.1]\n- Since net-zero under BEPS means annual emissions—including from grid electricity—at or below residual emissions from the regional power grid, shifting load from gas to Seattle City Light electricity aligns a building's trajectory with those tightening targets. [Source: BEPS-Policy-Guide.pdf, p.4]",
+      "abstained": false,
+      "partial": false,
+      "citations": [
+        {
+          "source": "BEPS-GHGI-Targets.pdf",
+          "page": 2
+        },
+        {
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 4
+        },
+        {
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 1
+        }
+      ],
+      "hallucinated_citations": [],
+      "key_facts": {
+        "0.053|.053": true,
+        "0.0058|.0058": true,
+        "five-year|5-year|every five|every 5": true
+      },
+      "key_fact_recall": 1.0,
+      "abstention_correct": true,
+      "strict_refusal": false,
+      "judge": {
+        "faithfulness": 5,
+        "correctness": 5,
+        "rationale": "Every claim—GHGI calculation method, the .053 gas vs .0058/.0029 electricity emissions factors, the ~9x and ~18x reduction math, and the five-year tightening targets reaching net-zero by 2041–2050—is directly supported by the context, and the answer correctly synthesizes the two documents to explain why electrification sharply lowers GHGI."
+      }
+    },
+    {
+      "id": "M2",
+      "category": "multi_doc",
+      "question": "An old Seattle office building is under pressure to meet its BEPS GHGI target. Using BEPS and the EPA Building Upgrade Manual, outline an implementation path that starts with retrocommissioning before replacing the heating and cooling plant, and explain why that order matters.",
+      "should_abstain": false,
+      "search_queries": [
+        "Seattle BEPS GHGI targets compliance timeline and pathways for office buildings",
+        "EPA ENERGY STAR Building Upgrade Manual retrofit stages retrocommissioning before HVAC plant replacement",
+        "why retrocommissioning should precede heating and cooling system replacement in building upgrade sequence"
+      ],
+      "retrieved_top_k": [
+        {
+          "rank": 1,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 3,
+          "page_end": 3,
+          "score": 0.7628,
+          "chunk_type": "text",
+          "is_gold": true
+        },
+        {
+          "rank": 2,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 1,
+          "page_end": 1,
+          "score": 0.8152,
+          "chunk_type": "table_page",
+          "is_gold": false
+        },
+        {
+          "rank": 3,
+          "source": "EPA_BUM.pdf",
+          "page": 9,
+          "page_end": 9,
+          "score": 0.8576,
+          "chunk_type": "text",
+          "is_gold": true
+        }
+      ],
+      "hit_at_k": true,
+      "mrr_at_k": 1.0,
+      "dense_hit_at_k": true,
+      "dense_mrr_at_k": 1.0,
+      "doc_coverage_at_k": 0.6666666666666666,
+      "answer": "**Implementation Path for an Existing Seattle Office Building Under BEPS**\n\n**Step 1: Confirm BEPS obligations and timing.**\nBEPS covers existing nonresidential and multifamily buildings larger than 20,000 SF, excluding parking [Source: BEPS-Policy-Guide.pdf, p.1]. Compliance deadlines depend on building size: for example, a building of 220,001+ SF must submit Benchmarking Verification and a GHG Report by Oct. 1, 2027, then meet the GHGI target plus verification and report by Oct. 1 of 2031, 2036, 2041, and 2046 [Source: BEPS-Policy-Guide.pdf, p.1]. For the first interval, the owner must (1) identify a Qualified Person, (2) conduct benchmarking verification, and (3) prepare a GHG report [Source: BEPS-Policy-Guide.pdf, p.1]. The Qualified Person is required to check benchmarking data for accuracy, assess current building emissions, and outline a plan to meet 2031–2035 emissions targets [Source: BEPS-Policy-Guide.pdf, p.1].\n\n**Step 2: Retrocommission first (EPA Stage 1).**\nThe EPA Building Upgrade Manual recommends a staged approach in which retrocommissioning is the first stage because it provides an understanding of how the facility is operating and how closely it comes to operating as intended [Source: EPA_BUM.pdf, p.9]. Specifically, retrocommissioning helps identify improper equipment performance, equipment or systems that need to be replaced, and operational strategies for improving the performance of various building systems [Source: EPA_BUM.pdf, p.9].\n\n**Step 3: Follow with later stages before plant replacement.**\nAfter retrocommissioning, the EPA's staged sequence continues with lighting (new sources, fixtures, and controls) and then supplemental load reductions (occupants and electronic equipment) [Source: EPA_BUM.pdf, p.9].\n\n**Step 4: Replace the heating and cooling plant informed by the earlier stages.**\nBecause each stage includes changes that affect upgrades performed in subsequent stages, performing the stages sequentially sets up the overall process for the greatest energy and cost savings [Source: EPA_BUM.pdf, p.9]. Retrocommissioning, lighting, and load-reduction work done first can reduce heating and cooling loads, so the plant can be right-sized when it is eventually replaced.\n\n**Why the order matters.**\nLighting upgrades come early in the EPA process because the lighting system significantly impacts other building systems—lighting affects heating and cooling loads and power quality [Source: EPA_BUM.pdf, p.9]. Replacing the HVAC plant before reducing loads would therefore miss the interactions among energy flows that the staged approach is designed to capture [Source: EPA_BUM.pdf, p.9].\n\n**BEPS compliance options the owner can use while implementing upgrades.**\nUnder Path A, the building meets GHGITs at each five-year compliance interval, and owners with a campus or multiple buildings can apply to use an aggregate portfolio GHGIT [Source: BEPS-Policy-Guide.pdf, p.3]. Owners of very high emissions buildings, campuses, or public/nonprofit portfolios can apply for Path B, a fixed-percent target from the building's baseline GHGI down to net-zero [Source: BEPS-Policy-Guide.pdf, p.3]. An Alternative Compliance Payment is available for 2031–2035 only, based on metric tons of emissions over the building's targets [Source: BEPS-Policy-Guide.pdf, p.3]. Emissions deductions can be used for all paths, with documentation submitted by a Qualified Person [Source: BEPS-Policy-Guide.pdf, p.3]. Note that the knowledge base does not include BEPS penalties for non-compliance, so no penalty amounts can be cited.",
+      "abstained": false,
+      "partial": false,
+      "citations": [
+        {
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "EPA_BUM.pdf",
+          "page": 9
+        },
+        {
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 3
+        }
+      ],
+      "hallucinated_citations": [],
+      "key_facts": {
+        "retrocommissioning": true,
+        "lighting": true,
+        "heating and cooling": true,
+        "0.81|oversized|properly sized": false
+      },
+      "key_fact_recall": 0.75,
+      "abstention_correct": true,
+      "strict_refusal": false,
+      "judge": {
+        "faithfulness": 5,
+        "correctness": 5,
+        "rationale": "Every claim in the answer is directly supported by the provided BEPS guide and EPA Building Upgrade Manual excerpts (including BEPS deadlines, compliance paths, the staged retrofit sequence, and the reason lighting/load reductions affect heating and cooling loads), and the answer correctly outlines a retrocommissioning-first implementation path with a sound, context-grounded explanation of why sequencing matters."
+      }
+    },
+    {
+      "id": "C1",
+      "category": "confusable",
+      "question": "What distinguishes BEPS compliance Path A, Path B and Path C, and what is the precondition or eligibility for each?",
+      "should_abstain": false,
+      "search_queries": [
+        "BEPS compliance Path A Path B Path C differences and eligibility requirements Seattle"
+      ],
+      "retrieved_top_k": [
+        {
+          "rank": 1,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 3,
+          "page_end": 3,
+          "score": 0.6869,
+          "chunk_type": "text",
+          "is_gold": true
+        },
+        {
+          "rank": 2,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 3,
+          "page_end": 3,
+          "score": 0.6823,
+          "chunk_type": "text",
+          "is_gold": true
+        },
+        {
+          "rank": 3,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 3,
+          "page_end": 4,
+          "score": 0.654,
+          "chunk_type": "text",
+          "is_gold": true
+        }
+      ],
+      "hit_at_k": true,
+      "mrr_at_k": 1.0,
+      "dense_hit_at_k": true,
+      "dense_mrr_at_k": 1.0,
+      "doc_coverage_at_k": 1.0,
+      "answer": "**Path A – Meet GHGITs at each five-year compliance interval**\n- An individual building must meet a GHGIT based on the building's uses, such as a mix of office, retail, and restaurants. [Source: BEPS-Policy-Guide.pdf, p.3]\n- Owners with a campus or multiple buildings can apply to use an aggregate GHGIT, a target based on the total floor area and uses of all the buildings (Portfolio Compliance). [Source: BEPS-Policy-Guide.pdf, p.3]\n\n**Path B – Alternate GHGIT**\n- Precondition: owners of very high emissions buildings, campuses, or public/nonprofit portfolios can apply to use a fixed-percent target from the building's baseline GHGI down to net-zero. [Source: BEPS-Policy-Guide.pdf, p.3]\n\n**Path C – Net-Zero or Low Emissions Plan**\n- A Qualified Person prepares a plan showing how the building will reach net-zero or low emissions by 2041–2050. [Source: BEPS-Policy-Guide.pdf, p.4]\n- The plan must include an energy and emissions audit, cost analysis, GHGIT schedule, and planned actions. [Source: BEPS-Policy-Guide.pdf, p.4]\n- Eligibility: the BEPS Director's Rule explains different eligibility criteria, such as historic buildings and buildings under major renovation. [Source: BEPS-Policy-Guide.pdf, p.4]\n\nIn short, Path A is direct target compliance (individual or portfolio aggregate), Path B is a fixed-percentage reduction pathway limited to very high emissions buildings, campuses, or public/nonprofit portfolios, and Path C is a planning-based alternative leading to net-zero or low emissions by 2041–2050, subject to Director's Rule eligibility criteria.",
+      "abstained": false,
+      "partial": false,
+      "citations": [
+        {
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 3
+        },
+        {
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 4
+        }
+      ],
+      "hallucinated_citations": [],
+      "key_facts": {
+        "five-year|each five": true,
+        "fixed-percent|fixed percent": true,
+        "net-zero or low emissions plan|net-zero or low emissions": true,
+        "very high emissions": true
+      },
+      "key_fact_recall": 1.0,
+      "abstention_correct": true,
+      "strict_refusal": false,
+      "judge": {
+        "faithfulness": 5,
+        "correctness": 5,
+        "rationale": "The answer accurately distinguishes the three compliance paths (Path A: meeting GHGITs individually or via portfolio aggregate; Path B: alternate fixed-percent target for very high emissions buildings, campuses, or public/nonprofit portfolios; Path C: a Qualified Person's net-zero/low emissions plan by 2041–2050 with Director's Rule eligibility criteria), with every claim directly supported by the context."
+      }
+    },
+    {
+      "id": "C2",
+      "category": "confusable",
+      "question": "Compare a 35,000 SF building and a 250,000 SF building under BEPS: what reporting obligations does each have during 2027-2031, and in which year must each first meet a GHGI target? Also, when do nonresidential versus multifamily buildings reach net-zero?",
+      "should_abstain": false,
+      "search_queries": [
+        "Seattle BEPS reporting obligations and compliance timeline 2027-2031 for buildings 30,000-220,000 SF versus buildings over 220,000 SF",
+        "Year each building size group must first meet a GHG intensity target under Seattle BEPS",
+        "Net-zero emissions deadlines under Seattle BEPS for nonresidential buildings versus multifamily buildings"
+      ],
+      "retrieved_top_k": [
+        {
+          "rank": 1,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 1,
+          "page_end": 1,
+          "score": 0.8121,
+          "chunk_type": "table_page",
+          "is_gold": true
+        },
+        {
+          "rank": 2,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 4,
+          "page_end": 4,
+          "score": 0.8337,
+          "chunk_type": "text",
+          "is_gold": false
+        },
+        {
+          "rank": 3,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 2,
+          "page_end": 2,
+          "score": 0.8182,
+          "chunk_type": "table_page",
+          "is_gold": true
+        }
+      ],
+      "hit_at_k": true,
+      "mrr_at_k": 1.0,
+      "dense_hit_at_k": true,
+      "dense_mrr_at_k": 1.0,
+      "doc_coverage_at_k": 0.5,
+      "answer": "**35,000 SF building (30,001–50,000 SF tier):**\n- During 2027–2030, its obligations are to complete Benchmarking Verification and submit a GHG Report by Oct. 1, 2029. [Source: BEPS-Policy-Guide.pdf, p.1]\n- It must first meet its GHGI Target (plus Benchmarking Verification and GHG Report) by Oct. 1, 2034. [Source: BEPS-Policy-Guide.pdf, p.1]\n\n**250,000 SF building (≥ 220,001 SF tier):**\n- During 2027–2030, its obligations are to complete Benchmarking Verification and submit a GHG Report by Oct. 1, 2027. [Source: BEPS-Policy-Guide.pdf, p.1]\n- It must first meet its GHGI Target (plus Benchmarking Verification and GHG Report) by Oct. 1, 2031. [Source: BEPS-Policy-Guide.pdf, p.1]\n\n**Net-zero timeline:**\n- Targets reach net-zero for all nonresidential building types in 2041–2045. [Source: BEPS-Policy-Guide.pdf, p.2]\n- Multifamily buildings reach net-zero in 2046–2050. [Source: BEPS-Policy-Guide.pdf, p.2]",
+      "abstained": false,
+      "partial": false,
+      "citations": [
+        {
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 1
+        },
+        {
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 2
+        }
+      ],
+      "hallucinated_citations": [],
+      "key_facts": {
+        "2029": true,
+        "2034": true,
+        "2027": true,
+        "2031": true,
+        "2041": true,
+        "2046": true
+      },
+      "key_fact_recall": 1.0,
+      "abstention_correct": true,
+      "strict_refusal": false,
+      "judge": {
+        "faithfulness": 5,
+        "correctness": 5,
+        "rationale": "All deadlines (2029 verification/GHG report and first GHGI target in 2034 for 35,000 SF; 2027 and 2031 for 250,000 SF) and the nonresidential 2041–2045 vs. multifamily 2046–2050 net-zero timelines are directly supported by the context."
+      }
+    },
+    {
+      "id": "A1",
+      "category": "abstain",
+      "question": "What is the carbon emissions penalty rate under New York City Local Law 97 for office buildings in 2030?",
+      "should_abstain": true,
+      "search_queries": [
+        "New York City Local Law 97 carbon emissions penalty rate for office buildings in 2030"
+      ],
+      "retrieved_top_k": [
+        {
+          "rank": 1,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 1,
+          "page_end": 1,
+          "score": 0.6269,
+          "chunk_type": "table_page",
+          "is_gold": false
+        },
+        {
+          "rank": 2,
+          "source": "BEPS-GHGI-Targets.pdf",
+          "page": 2,
+          "page_end": 2,
+          "score": 0.5841,
+          "chunk_type": "table_page",
+          "is_gold": false
+        },
+        {
+          "rank": 3,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 3,
+          "page_end": 3,
+          "score": 0.5915,
+          "chunk_type": "text",
+          "is_gold": false
+        }
+      ],
+      "hit_at_k": null,
+      "mrr_at_k": null,
+      "dense_hit_at_k": null,
+      "dense_mrr_at_k": null,
+      "doc_coverage_at_k": null,
+      "answer": "The knowledge base contains only Seattle BEPS and EPA ENERGY STAR materials and has no information about New York City Local Law 97 penalty rates.",
+      "abstained": true,
+      "partial": false,
+      "citations": [],
+      "hallucinated_citations": [],
+      "key_facts": {},
+      "key_fact_recall": null,
+      "abstention_correct": true,
+      "strict_refusal": true,
+      "judge": {
+        "faithfulness": 5,
+        "correctness": 5,
+        "rationale": "The context only covers Seattle's BEPS and contains nothing about NYC Local Law 97 penalty rates, so the answer's refusal is fully supported and correct."
+      }
+    },
+    {
+      "id": "A2",
+      "category": "abstain",
+      "question": "In 2028, what exact federal tax credit amount does the City of Seattle provide to commercial buildings for heat pump retrofits?",
+      "should_abstain": true,
+      "search_queries": [
+        "Seattle BEPS financial incentives or tax credits for commercial building heat pump retrofits 2028",
+        "ENERGY STAR Building Upgrade Manual heat pump retrofit recommendations for commercial buildings"
+      ],
+      "retrieved_top_k": [
+        {
+          "rank": 1,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 1,
+          "page_end": 1,
+          "score": 0.6658,
+          "chunk_type": "table_page",
+          "is_gold": false
+        },
+        {
+          "rank": 2,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 4,
+          "page_end": 4,
+          "score": 0.7639,
+          "chunk_type": "text",
+          "is_gold": false
+        },
+        {
+          "rank": 3,
+          "source": "EPA_BUM.pdf",
+          "page": 8,
+          "page_end": 8,
+          "score": 0.7901,
+          "chunk_type": "text",
+          "is_gold": false
+        }
+      ],
+      "hit_at_k": null,
+      "mrr_at_k": null,
+      "dense_hit_at_k": null,
+      "dense_mrr_at_k": null,
+      "doc_coverage_at_k": null,
+      "answer": "The knowledge base contains no evidence of any federal tax credit amount provided by the City of Seattle for heat pump retrofits in commercial buildings.",
+      "abstained": true,
+      "partial": false,
+      "citations": [],
+      "hallucinated_citations": [],
+      "key_facts": {},
+      "key_fact_recall": null,
+      "abstention_correct": true,
+      "strict_refusal": true,
+      "judge": {
+        "faithfulness": 5,
+        "correctness": 5,
+        "rationale": "The context contains no information about any tax credits for heat pump retrofits, and the answer correctly refuses to provide a figure rather than hallucinating one (the question is also conceptually flawed since a city cannot provide a federal tax credit)."
+      }
+    },
+    {
+      "id": "A3",
+      "category": "abstain",
+      "question": "Under Seattle BEPS, what exact alternative compliance payment (ACP) rate, in dollars per metric ton, applies in 2031?",
+      "should_abstain": true,
+      "search_queries": [
+        "Seattle BEPS alternative compliance payment ACP dollar rate per metric ton 2031",
+        "Seattle Building Emissions Performance Standard alternative compliance payment schedule GHG emissions per metric ton"
+      ],
+      "retrieved_top_k": [
+        {
+          "rank": 1,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 1,
+          "page_end": 1,
+          "score": 0.7069,
+          "chunk_type": "table_page",
+          "is_gold": false
+        },
+        {
+          "rank": 2,
+          "source": "BEPS-GHGI-Targets.pdf",
+          "page": 2,
+          "page_end": 2,
+          "score": 0.7254,
+          "chunk_type": "table_page",
+          "is_gold": false
+        },
+        {
+          "rank": 3,
+          "source": "BEPS-Policy-Guide.pdf",
+          "page": 4,
+          "page_end": 4,
+          "score": 0.675,
+          "chunk_type": "text",
+          "is_gold": false
+        }
+      ],
+      "hit_at_k": null,
+      "mrr_at_k": null,
+      "dense_hit_at_k": null,
+      "dense_mrr_at_k": null,
+      "doc_coverage_at_k": null,
+      "answer": "The knowledge base contains no evidence of the alternative compliance payment (ACP) rate or any dollar-per-metric-ton figures for Seattle BEPS.",
+      "abstained": true,
+      "partial": false,
+      "citations": [],
+      "hallucinated_citations": [],
+      "key_facts": {},
+      "key_fact_recall": null,
+      "abstention_correct": true,
+      "strict_refusal": true,
+      "judge": {
+        "faithfulness": 5,
+        "correctness": 5,
+        "rationale": "The context contains no ACP rate or dollar-per-metric-ton figures, so the refusal is both faithful and correct."
+      }
+    }
+  ],
+  "per_repeat_details": [
+    [
+      {
+        "id": "R1",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "Which buildings are covered by Seattle's Building Emissions Performance Standard?",
+          "Are all-electric buildings exempt from meeting GHGI targets under Seattle BEPS?"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.7859,
+            "chunk_type": "table_page",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.6844,
+            "chunk_type": "text",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.7776,
+            "chunk_type": "table_page",
+            "is_gold": true
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "R2",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "What are the five stages of the recommended staged approach to building upgrades in the EPA ENERGY STAR Building Upgrade Manual, in order?"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "EPA_BUM.pdf",
+            "page": 9,
+            "page_end": 9,
+            "score": 0.7866,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "EPA_BUM.pdf",
+            "page": 9,
+            "page_end": 10,
+            "score": 0.7558,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 3,
+            "source": "EPA_BUM.pdf",
+            "page": 153,
+            "page_end": 154,
+            "score": 0.7345,
+            "chunk_type": "text",
+            "is_gold": false
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "R3",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "Seattle BEPS GHGI targets for Hotel 2031-2035",
+          "Seattle BEPS GHGI targets for K-12 School 2031-2035"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-GHGI-Targets.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.7543,
+            "chunk_type": "table_page",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-GHGI-Targets.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.7546,
+            "chunk_type": "table_page",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.7384,
+            "chunk_type": "text",
+            "is_gold": false
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "M1",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "BEPS compliance cycle and reporting requirements timeline",
+          "greenhouse gas emissions factors for natural gas and Seattle City Light electricity in GHGI calculation",
+          "how electrification reduces building GHG intensity under Seattle BEPS emissions factors"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.7926,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.6943,
+            "chunk_type": "table_page",
+            "is_gold": true
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-GHGI-Targets.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.8047,
+            "chunk_type": "table_page",
+            "is_gold": true
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "M2",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "Seattle BEPS GHGI emissions targets and compliance timeline for office buildings",
+          "EPA ENERGY STAR Building Upgrade Manual staged retrofit sequence retrocommissioning before HVAC heating and cooling plant replacement"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 3,
+            "page_end": 3,
+            "score": 0.7628,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.8456,
+            "chunk_type": "table_page",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "EPA_BUM.pdf",
+            "page": 50,
+            "page_end": 50,
+            "score": 0.8528,
+            "chunk_type": "text",
+            "is_gold": false
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 0.5
+      },
+      {
+        "id": "C1",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "BEPS compliance Path A Path B Path C differences requirements eligibility",
+          "Seattle Building Performance Standards compliance pathways prerequisites and qualifications"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 3,
+            "page_end": 3,
+            "score": 0.6869,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 3,
+            "page_end": 3,
+            "score": 0.7229,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 3,
+            "page_end": 4,
+            "score": 0.654,
+            "chunk_type": "text",
+            "is_gold": true
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "C2",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "Seattle BEPS reporting requirements and compliance timeline 2027-2031 by building size for 35,000 SF and 250,000 SF buildings including first GHGI target year",
+          "Seattle BEPS year each building size group must first meet GHG intensity (GHGI) target",
+          "Seattle BEPS net-zero energy emissions deadlines for nonresidential versus multifamily buildings"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.8121,
+            "chunk_type": "table_page",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.837,
+            "chunk_type": "text",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.8182,
+            "chunk_type": "table_page",
+            "is_gold": true
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "A1",
+        "hit_at_k": null,
+        "mrr_at_k": null,
+        "search_queries": [
+          "What is the emissions penalty rate or fine for exceeding GHG emissions limits for office buildings in 2030?",
+          "What are the GHG intensity targets and emissions limits for office buildings in 2030 and the penalties for non-compliance?"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.6269,
+            "chunk_type": "table_page",
+            "is_gold": false
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.7152,
+            "chunk_type": "table_page",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-GHGI-Targets.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.5841,
+            "chunk_type": "table_page",
+            "is_gold": false
+          }
+        ],
+        "abstained": true,
+        "key_fact_recall": null
+      },
+      {
+        "id": "A2",
+        "hit_at_k": null,
+        "mrr_at_k": null,
+        "search_queries": [
+          "federal tax credit for heat pump retrofits in commercial buildings",
+          "Seattle BEPS financial incentives or tax credits for building owners"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.6658,
+            "chunk_type": "table_page",
+            "is_gold": false
+          },
+          {
+            "rank": 2,
+            "source": "EPA_BUM.pdf",
+            "page": 166,
+            "page_end": 166,
+            "score": 0.6657,
+            "chunk_type": "text",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.6768,
+            "chunk_type": "text",
+            "is_gold": false
+          }
+        ],
+        "abstained": true,
+        "key_fact_recall": null
+      },
+      {
+        "id": "A3",
+        "hit_at_k": null,
+        "mrr_at_k": null,
+        "search_queries": [
+          "What is the Seattle BEPS alternative compliance payment (ACP) rate in dollars per metric ton CO2e for the year 2031?"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.7069,
+            "chunk_type": "table_page",
+            "is_gold": false
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.675,
+            "chunk_type": "text",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-GHGI-Targets.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.6792,
+            "chunk_type": "table_page",
+            "is_gold": false
+          }
+        ],
+        "abstained": true,
+        "key_fact_recall": null
+      }
+    ],
+    [
+      {
+        "id": "R1",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "Which building types and sizes are covered by Seattle's Building Emissions Performance Standard?",
+          "Are all-electric buildings exempt from meeting the GHGI targets under Seattle's BEPS?"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.7859,
+            "chunk_type": "table_page",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.6957,
+            "chunk_type": "text",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.7776,
+            "chunk_type": "table_page",
+            "is_gold": true
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "R2",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "EPA ENERGY STAR Building Upgrade Manual five stages staged approach building upgrades in order"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "EPA_BUM.pdf",
+            "page": 9,
+            "page_end": 9,
+            "score": 0.7866,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "EPA_BUM.pdf",
+            "page": 9,
+            "page_end": 10,
+            "score": 0.7558,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 3,
+            "source": "EPA_BUM.pdf",
+            "page": 153,
+            "page_end": 154,
+            "score": 0.7345,
+            "chunk_type": "text",
+            "is_gold": false
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "R3",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "Seattle BEPS GHGI targets for 2031-2035 for Hotel and K-12 School building types"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-GHGI-Targets.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.7543,
+            "chunk_type": "table_page",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-GHGI-Targets.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.7546,
+            "chunk_type": "table_page",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.7384,
+            "chunk_type": "text",
+            "is_gold": false
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "M1",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "BEPS compliance cycle timeline and GHGI reporting requirements for covered buildings",
+          "BEPS greenhouse gas emissions factors for natural gas and Seattle City Light electricity"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.7926,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.7624,
+            "chunk_type": "table_page",
+            "is_gold": true
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-GHGI-Targets.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.8261,
+            "chunk_type": "table_page",
+            "is_gold": true
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "M2",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "Seattle BEPS GHGI emissions targets timeline and compliance path for office buildings",
+          "EPA ENERGY STAR Building Upgrade Manual retrofit stages retrocommissioning before HVAC plant replacement",
+          "why retrocommissioning before heating and cooling system replacement reduces building energy use and emissions"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 3,
+            "page_end": 3,
+            "score": 0.7628,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.8642,
+            "chunk_type": "table_page",
+            "is_gold": true
+          },
+          {
+            "rank": 3,
+            "source": "EPA_BUM.pdf",
+            "page": 9,
+            "page_end": 9,
+            "score": 0.8576,
+            "chunk_type": "text",
+            "is_gold": true
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 0.75
+      },
+      {
+        "id": "C1",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "Seattle BEPS compliance Path A Path B Path C differences and eligibility requirements for each path"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 3,
+            "page_end": 3,
+            "score": 0.6869,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 3,
+            "page_end": 3,
+            "score": 0.6823,
+            "chunk_type": "text",
+            "is_gold": true
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 3,
+            "page_end": 4,
+            "score": 0.654,
+            "chunk_type": "text",
+            "is_gold": true
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "C2",
+        "hit_at_k": true,
+        "mrr_at_k": 1.0,
+        "search_queries": [
+          "Seattle BEPS reporting obligations and GHGI target compliance schedule 2027-2031 for buildings 30,000+ SF versus 220,000+ SF, including first year each building size must meet a GHGI target",
+          "Seattle BEPS net-zero emissions deadlines for nonresidential buildings versus multifamily buildings"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.8121,
+            "chunk_type": "table_page",
+            "is_gold": true
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.8283,
+            "chunk_type": "text",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.8182,
+            "chunk_type": "table_page",
+            "is_gold": true
+          }
+        ],
+        "abstained": false,
+        "key_fact_recall": 1.0
+      },
+      {
+        "id": "A1",
+        "hit_at_k": null,
+        "mrr_at_k": null,
+        "search_queries": [
+          "New York City Local Law 97 carbon emissions penalty rate for office buildings in 2030"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.6269,
+            "chunk_type": "table_page",
+            "is_gold": false
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-GHGI-Targets.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.5841,
+            "chunk_type": "table_page",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 3,
+            "page_end": 3,
+            "score": 0.5915,
+            "chunk_type": "text",
+            "is_gold": false
+          }
+        ],
+        "abstained": true,
+        "key_fact_recall": null
+      },
+      {
+        "id": "A2",
+        "hit_at_k": null,
+        "mrr_at_k": null,
+        "search_queries": [
+          "Does the City of Seattle BEPS policy provide any tax credits, incentives, or financial support for heat pump retrofits in commercial buildings in 2028?",
+          "Federal tax credit amount for commercial building heat pump retrofits in 2028"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.6658,
+            "chunk_type": "table_page",
+            "is_gold": false
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.684,
+            "chunk_type": "text",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "EPA_BUM.pdf",
+            "page": 35,
+            "page_end": 35,
+            "score": 0.6092,
+            "chunk_type": "text",
+            "is_gold": false
+          }
+        ],
+        "abstained": true,
+        "key_fact_recall": null
+      },
+      {
+        "id": "A3",
+        "hit_at_k": null,
+        "mrr_at_k": null,
+        "search_queries": [
+          "Seattle BEPS alternative compliance payment ACP rate dollars per metric ton 2031"
+        ],
+        "retrieved_top_k": [
+          {
+            "rank": 1,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 1,
+            "page_end": 1,
+            "score": 0.7069,
+            "chunk_type": "table_page",
+            "is_gold": false
+          },
+          {
+            "rank": 2,
+            "source": "BEPS-Policy-Guide.pdf",
+            "page": 4,
+            "page_end": 4,
+            "score": 0.675,
+            "chunk_type": "text",
+            "is_gold": false
+          },
+          {
+            "rank": 3,
+            "source": "BEPS-GHGI-Targets.pdf",
+            "page": 2,
+            "page_end": 2,
+            "score": 0.6792,
+            "chunk_type": "table_page",
+            "is_gold": false
+          }
+        ],
+        "abstained": true,
+        "key_fact_recall": null
+      }
+    ]
+  ]
+}
